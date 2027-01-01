@@ -129,6 +129,25 @@ Cocok untuk performa instan 24/7 tanpa cold start.
 
 ---
 
+## Alternatif Frontend di Vercel (`apps/web/vercel.json` + `apps/web/proxy.ts`)
+
+Jika frontend di-deploy ke **Vercel** (mis. memakai project & custom domain yang sudah ada seperti `https://www.rasyidridho.my.id`):
+- **Root Directory:** `apps/web`
+- **Framework Preset:** `Vite`
+- **Install Command:** `pnpm --dir ../.. install --frozen-lockfile`
+- **Build Command:** `pnpm build`
+- **Output Directory:** `dist`
+- **Environment Variables (Production):**
+  - `VITE_API_BASE_URL=https://api.rasyidridho.my.id` *(atau URL Render)*
+  - `API_ORIGIN=https://api.rasyidridho.my.id` *(dipakai `apps/web/proxy.ts` untuk Edge SEO Meta Injection & proxy `/sitemap.xml` + `/robots.txt`)*
+  - `META_TIMEOUT_MS=2500` *(opsional)*
+- Pada backend Rust API, pastikan:
+  - `CORS_ORIGINS=https://www.rasyidridho.my.id,https://rasyidridho.my.id`
+  - `PUBLIC_SITE_URL=https://www.rasyidridho.my.id`
+  - `COOKIE_DOMAIN=rasyidridho.my.id` & `COOKIE_SAMESITE=lax` & `COOKIE_SECURE=true` *(jika API berada di `api.rasyidridho.my.id`)*
+
+---
+
 ## Setup GitHub Actions Backup Mingguan
 
 Di repositori GitHub → **Settings → Secrets and variables → Actions**, tambahkan:
