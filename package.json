@@ -1,0 +1,10 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "dev:api": "cd apps/api && cargo run --bin api",
+    "build": "pnpm --filter web build"
+  }
+}

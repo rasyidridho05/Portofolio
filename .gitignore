@@ -1,0 +1,15 @@
+target/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Cache dan setelan lokal AI agent (CLAUDE.md dan aturan bersama tetap di-commit)
+.claude/settings.local.json
+.claude/cache/
+.claude/tmp/
+.cursor/cache/
+.aider*

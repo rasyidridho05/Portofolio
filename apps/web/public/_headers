@@ -1,0 +1,21 @@
+# Header keamanan global untuk seluruh aset & halaman Cloudflare Pages
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Aset hasil build Vite memakai content-hash → aman di-cache immutable 1 tahun
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Area Admin & Login tidak boleh diindeks mesin pencari atau di-cache proxy
+/admin
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/login
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

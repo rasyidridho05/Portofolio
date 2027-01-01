@@ -1,0 +1,13 @@
+# Reverse proxy HTTPS otomatis untuk Rust API di Oracle Cloud Always Free ARM VM.
+# Set env API_DOMAIN (mis. api.domainkamu.dev) sebelum menjalankan docker compose.
+{$API_DOMAIN} {
+	encode zstd gzip
+
+	reverse_proxy api:8080 {
+		header_up X-Real-IP {remote_host}
+	}
+
+	header {
+		-Server
+	}
+}
