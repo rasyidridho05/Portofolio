@@ -1,21 +1,28 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "vite",
-  "proxy": {
-    "entrypoint": "proxy.ts",
-    "matcher": [
-      "/",
-      "/sitemap.xml",
-      "/robots.txt",
-      "/projects/:path*",
-      "/:slug((?!assets|api|admin|login|favicon\\.svg|index\\.html).*)"
-    ]
+  "services": {
+    "frontend": {
+      "root": "apps/web",
+      "framework": "vite",
+      "installCommand": "pnpm --dir ../.. install --frozen-lockfile",
+      "buildCommand": "pnpm build",
+      "outputDirectory": "dist",
+      "rewrites": [
+        { "source": "/(.*)", "destination": "/index.html" }
+      ]
+    },
+    "backend": {
+      "root": "apps/api",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    }
   },
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/healthz", "destination": { "service": "backend" } },
+    { "source": "/sitemap.xml", "destination": { "service": "backend" } },
+    { "source": "/robots.txt", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
   ],
   "headers": [
     {

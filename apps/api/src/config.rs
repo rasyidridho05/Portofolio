@@ -10,9 +10,7 @@ pub struct Config {
     pub cookie_secure: bool,
     pub cookie_same_site: SameSite,
     pub client_ip_header: Option<HeaderName>,
-    /// Tanpa garis miring di akhir.
     pub public_site_url: String,
-    /// `None`: upload media nonaktif (dev lokal tanpa R2).
     pub r2: Option<R2Config>,
 }
 
@@ -22,7 +20,6 @@ pub struct R2Config {
     pub access_key_id: String,
     pub secret_access_key: String,
     pub bucket: String,
-    /// Domain publik bucket (custom domain atau r2.dev), tanpa garis miring di akhir.
     pub public_base_url: String,
 }
 
@@ -34,7 +31,6 @@ const R2_VARS: [&str; 5] = [
     "R2_PUBLIC_BASE_URL",
 ];
 
-/// Semua variabel R2 diisi, atau semuanya kosong.
 fn r2_from_env() -> Result<Option<R2Config>> {
     let values = R2_VARS.map(var);
     let missing: Vec<&str> = R2_VARS

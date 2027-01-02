@@ -19,7 +19,7 @@ pub enum AppError {
     Conflict(&'static str),
     #[error("{0}")]
     Validation(String),
-    /// 409 dengan rincian (mis. daftar pemakaian aset media).
+
     #[error("{message}")]
     InUse { message: &'static str, details: Value },
     #[error("{0}")]
